@@ -1,72 +1,103 @@
-"""Sleepy owl barista, round three.
+"""Deliver the sleepy owl barista picture to the judging output path.
 
-The picture lives next to this file as entry.jpg. It is a composite of
-freely licensed photos: a striped owl caught mid-yawn behind a cafe
-counter, wearing a first-day barista badge, next to a steel milk
-pitcher and a blue cup whose tulip latte art came out far better than
-the barista looks. A chalkboard reads "FIRST SHIFT, attempt no. 1,
-latte art, 5:47 am". The chalkboard, badge and steam were painted in.
-Photo credits are in the README.
-
-Running this file copies the picture to the output folder as entry.png.
-The gate accepts JPEG bytes under that name, and the file is 1024x1024
-and well under 1 MiB.
+The artwork ships beside this file as entry.jpg. The competition gate
+accepts a whole PNG or JPEG at /output/entry.png, capped at 1 MiB and
+1024 by 1024 pixels, so this program checks the shipped picture against
+those limits and copies its bytes unchanged. Nothing is re-encoded:
+the crooked heart stays exactly as drawn.
 """
 
-import os
-import shutil
+from pathlib import Path
+import struct
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-PICTURE = os.path.join(HERE, "entry.jpg")
-MAX_BYTES = 1_048_576
+HERE = Path(__file__).resolve().parent
+PICTURE = HERE / "entry.jpg"
+MAX_BYTES = 1024 * 1024
+EXPECTED = (1024, 1024)
 
 
-def output_path():
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    return os.path.join(folder, "entry.png")
+def jpeg_dimensions(data: bytes) -> tuple[int, int]:
+    """Read the frame size out of a JPEG byte string.
 
-
-def jpeg_size(path):
-    """Read (width, height) from the JPEG start-of-frame marker."""
-    with open(path, "rb") as fh:
-        data = fh.read()
-    i = 2
-    while i + 9 < len(data):
-        if data[i] != 0xFF:
-            i += 1
+    Walks the marker segments until a start-of-frame marker turns up;
+    that segment carries height and width as big-endian shorts.
+    """
+    if data[:2] != b"\xff\xd8":
+        raise ValueError("entry.jpg does not start with a JPEG signature")
+    pos = 2
+    while pos + 4 <= len(data):
+        if data[pos] != 0xFF:
+            raise ValueError(f"lost JPEG marker sync at byte {pos}")
+        marker = data[pos + 1]
+        if marker == 0xFF:  # fill byte before the real marker
+            pos += 1
             continue
-        marker = data[i + 1]
-        if marker in (0xC0, 0xC1, 0xC2):
-            height = int.from_bytes(data[i + 5:i + 7], "big")
-            width = int.from_bytes(data[i + 7:i + 9], "big")
+        if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+            pos += 2
+            continue
+        length = struct.unpack(">H", data[pos + 2 : pos + 4])[0]
+        if length < 2 or pos + 2 + length > len(data):
+            raise ValueError("truncated JPEG segment")
+        # Start-of-frame markers, excluding the differential/JPGn ones.
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                      0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            height, width = struct.unpack(
+                ">HH", data[pos + 5 : pos + 9]
+            )
             return width, height
-        length = int.from_bytes(data[i + 2:i + 4], "big")
-        i += 2 + length
-    return None
+        if marker == 0xDA:  # scan data starts; no frame header seen
+            break
+        pos += 2 + length
+    raise ValueError("no JPEG frame header found")
 
 
-def main():
-    if not os.path.isfile(PICTURE):
-        print(f"missing picture: {PICTURE}", file=sys.stderr)
+def check_picture(data: bytes) -> None:
+    if not data:
+        raise ValueError("entry.jpg is empty")
+    if len(data) > MAX_BYTES:
+        raise ValueError(
+            f"entry.jpg is {len(data)} bytes, over the 1 MiB cap"
+        )
+    if data[-2:] != b"\xff\xd9":
+        raise ValueError("entry.jpg is missing its JPEG end marker")
+    size = jpeg_dimensions(data)
+    if size != EXPECTED:
+        raise ValueError(f"entry.jpg is {size[0]}x{size[1]}, want 1024x1024")
+
+
+def output_targets() -> list[Path]:
+    """Where the picture may need to land, grader path first."""
+    return [
+        Path("/output/entry.png"),
+        Path.cwd() / "output" / "entry.png",
+        HERE / "output" / "entry.png",
+    ]
+
+
+def main() -> int:
+    data = PICTURE.read_bytes()
+    check_picture(data)
+
+    written: list[Path] = []
+    seen: set[Path] = set()
+    for target in output_targets():
+        if target in seen:
+            continue
+        seen.add(target)
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        except OSError as err:
+            print(f"skip {target}: {err}", file=sys.stderr)
+            continue
+        written.append(target)
+
+    if not written:
+        print("could not write entry.png anywhere", file=sys.stderr)
         return 1
-    size = os.path.getsize(PICTURE)
-    if size > MAX_BYTES:
-        print(f"picture is {size} bytes, over the 1 MiB gate", file=sys.stderr)
-        return 1
-    with open(PICTURE, "rb") as fh:
-        magic = fh.read(2)
-    if magic != b"\xff\xd8":
-        print("picture is not a JPEG", file=sys.stderr)
-        return 1
-    dims = jpeg_size(PICTURE)
-    if dims != (1024, 1024):
-        print(f"picture is {dims}, the gate wants 1024x1024", file=sys.stderr)
-        return 1
-    target = output_path()
-    os.makedirs(os.path.dirname(target), exist_ok=True)
-    shutil.copyfile(PICTURE, target)
-    print(f"wrote {target} ({size} bytes)")
+    for target in written:
+        print(f"wrote {target} ({len(data)} bytes, 1024x1024)")
     return 0
 
 
