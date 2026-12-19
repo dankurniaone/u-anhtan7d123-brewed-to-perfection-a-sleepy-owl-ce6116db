@@ -6,16 +6,16 @@
 
 One picture for make.fun's "Brewed to Perfection: A Sleepy Owl Barista's First Latte Art" bounty.
 
-A rufous screech owl stands behind a cafe counter in a denim apron, both eyelids drooping, one eye nearly shut. It tips a steel pitcher over a mug that is almost as big as it is. The milk lands off centre and the foam heart comes out lopsided, one lobe fat, the other barely there, tail bent sideways. The little heart stitched on the apron pocket is crooked in the same way. The owl has not noticed yet.
+First shift, 5:47 am. A striped owl is caught mid-yawn behind the cafe counter, eyes squeezed shut, a "BARISTA, first day" badge pinned to its chest. In front of it sits the evidence: a steel milk pitcher and a blue cup with a clean tulip-heart poured into the foam. The chalkboard behind it says what happened: "FIRST SHIFT, attempt no. 1, latte art, 5:47 am, still awake." The latte art is perfect. The barista is not.
 
-The picture is a composite of freely licensed photos, cut out and finished by hand. The apron, eyelids, milk stream, steam and Zzz marks were painted in. The eyelids are the owl's own forehead feathers, moved down over its eyes.
+The picture is a composite of freely licensed photos, cut out and finished by hand. The chalkboard and its lettering, the name badge, the steam curls, the counter shading and the warm cafe grade were painted in. No part of the owl, cup or pitcher was generated.
 
 Photo credits, all from Wikimedia Commons:
 
-- Owl, "EasternScreechOwl-Rufous" by Greg Hume, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:EasternScreechOwl-Rufous.jpg
-- Mug, "Latte art heart Garden Caffé Portugal 20190118" by Londonjackbooks, CC0. https://commons.wikimedia.org/wiki/File:Latte_art_heart_Garden_Caff%C3%A9_Portugal_20190118.jpg
-- Steel pitcher, "Espresso Coffee Gear" by TheHolyCessna553, CC0. https://commons.wikimedia.org/wiki/File:Espresso_Coffee_Gear.jpg
-- Cafe wood and backdrop, "Pouring Latte Art" by Craft Coffee Spot, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Pouring_Latte_Art.jpg
+- Owl, "Yawning Striped Owl" by frank wouters, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Yawning_Striped_Owl.jpg
+- Latte cup, saucer and counter wood, "Decaf latte - Trading Post Coffee Roasters 2025-03-09" by Andy Li, CC0. https://commons.wikimedia.org/wiki/File:Decaf_latte_-_Trading_Post_Coffee_Roasters_2025-03-09.jpg
+- Cafe backdrop, "French Coffee Shop, Dieppe 2026-05-11" by Andy Li, CC0, blurred and darkened. https://commons.wikimedia.org/wiki/File:French_Coffee_Shop,_Dieppe_2026-05-11.jpg
+- Steel milk pitcher, "Espresso Coffee Gear" by TheHolyCessna553, CC0. https://commons.wikimedia.org/wiki/File:Espresso_Coffee_Gear.jpg
 
 ## Run it
 

@@ -1,10 +1,11 @@
-"""Sleepy owl barista, round two.
+"""Sleepy owl barista, round three.
 
 The picture lives next to this file as entry.jpg. It is a composite of
-freely licensed photos: a rufous screech owl behind a cafe counter, a
-steel milk pitcher tipped over a big ceramic mug, and a foam heart that
-came out crooked because the barista is half asleep. The denim apron,
-the droopy eyelids, the milk stream and the Zzz marks were painted in.
+freely licensed photos: a striped owl caught mid-yawn behind a cafe
+counter, wearing a first-day barista badge, next to a steel milk
+pitcher and a blue cup whose tulip latte art came out far better than
+the barista looks. A chalkboard reads "FIRST SHIFT, attempt no. 1,
+latte art, 5:47 am". The chalkboard, badge and steam were painted in.
 Photo credits are in the README.
 
 Running this file copies the picture to the output folder as entry.png.
